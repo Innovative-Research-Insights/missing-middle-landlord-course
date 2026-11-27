@@ -6,8 +6,6 @@ A twelve-week, self-directed training program for North Carolina residents who w
 
 **A program of Twin City Housing Collective. Developed and maintained by Innovative Research Insights.**
 
-**To publish or update the website, follow [SETUP.md](SETUP.md).** No command line or software installation is required.
-
 ## What is in this repository
 
 | Folder or file | Contents |
