@@ -1,10 +1,10 @@
 ---
-title: "W2: Property Scorecard"
+title: "Property Scorecard"
 parent: Worksheets
-nav_order: 2
+nav_order: 3
 ---
 
-# Worksheet 2A: Property scorecard
+# Property scorecard
 
 Use one sheet per property. Scoring is a way to compare candidates on the same terms. It does not replace inspection or a pro forma.
 

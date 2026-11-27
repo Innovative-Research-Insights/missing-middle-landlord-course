@@ -27,7 +27,7 @@ The course favors videos produced in North Carolina by public agencies, public t
 
 The last two items show the public disagreement over middle housing. Watch them together and note the concerns each side raises.
 
-## Week 2: Finding a property and ADUs
+## Week 3: Finding a property and ADUs
 
 | Video | Producer | Length |
 |:------|:---------|:-------|
@@ -36,16 +36,16 @@ The last two items show the public disagreement over middle housing. Watch them 
 | [Accessory Dwelling Unit Meeting in Winston-Salem](https://www.youtube.com/watch?v=zOj2NE5SRT0) | City of Winston-Salem public meeting (2022) | long |
 | [Raleigh looks to ADUs as way to address affordable housing](https://www.youtube.com/watch?v=NgESWb3lC5o) | ABC11 | short |
 
-## Week 3: Financing
+## Weeks 2 and 5: Financial readiness and financing
 
 | Video | Producer | Length |
 |:------|:---------|:-------|
 | [Home is For Everyone](https://www.youtube.com/watch?v=uvnfo_OfAZw) | NC Housing Finance Agency | short |
 | [Live Your Dream: NC Home Advantage](https://www.youtube.com/watch?v=kYEok1SSOgQ) | NC Housing Finance Agency | short |
 
-Public-agency videos on financing two-to-four unit purchases are scarce. Many lender and real estate agent channels explain FHA and conventional multifamily loans, and some do it well. Treat them as marketing: confirm every number with the HUD, Fannie Mae, and NCHFA pages linked in Week 3, and note that dollar figures in older videos (for example, earlier down payment assistance amounts) have changed.
+Public-agency videos on financing two-to-four unit purchases are scarce. Many lender and real estate agent channels explain FHA and conventional multifamily loans, and some do it well. Treat them as marketing: confirm every number with the HUD, Fannie Mae, and NCHFA pages linked in Week 5, and note that dollar figures in older videos (for example, earlier down payment assistance amounts) have changed.
 
-## Week 5: NC law and fair housing
+## Week 7: NC law and fair housing
 
 | Video | Producer | Length |
 |:------|:---------|:-------|
@@ -56,7 +56,7 @@ Public-agency videos on financing two-to-four unit purchases are scarce. Many le
 | [Landlord and Tenant Rights in NC](https://www.youtube.com/watch?v=dPo_ruKWpdQ) | Workshop led by a Legal Aid of NC attorney | long |
 | [Legal Aid of NC video library](https://legalaidnc.org/videos/) | Includes "What is fair housing?" and security deposit topics | varies |
 
-## Weeks 6 and 7: Screening, leases, and operations
+## Weeks 8 to 10: Screening, leases, and operations
 
 | Video | Producer | Length |
 |:------|:---------|:-------|
@@ -66,7 +66,7 @@ Public-agency videos on financing two-to-four unit purchases are scarce. Many le
 
 The NC Real Estate Commission has also produced a video on residential tenant security deposits for brokers. Search the Commission's website and YouTube channel for the current version.
 
-## Week 8: Eviction and avoiding it
+## Week 11: Housing stability and eviction
 
 | Video | Producer | Length |
 |:------|:---------|:-------|
@@ -74,6 +74,25 @@ The NC Real Estate Commission has also produced a video on residential tenant se
 | [Landlord and Tenant Rights in NC](https://www.youtube.com/watch?v=dPo_ruKWpdQ) | Legal Aid of NC attorney workshop | long |
 | [Town Hall: Affordable Housing](https://www.pbs.org/video/town-hall-affordable-housing-cfji1x) | PBS NC, ncIMPACT | long |
 
+## Weeks 4, 6, and 12: gaps to fill with original videos
+
+No suitable public North Carolina videos were found for building safety and contractor management, for reserves, insurance, and bookkeeping, or for continuity and exit planning. These are the first priorities for original production. A workable plan is two short videos per week (five to twelve minutes each): narrated slides, a screen recording of the calculators and spreadsheets, a property walk-through, or an interview with a practitioner such as a housing counselor, lender, home inspector, real estate attorney, fair housing specialist, insurance agent, property manager, or experienced local landlord.
+
+| Week | Suggested original videos |
+|:-----|:--------------------------|
+| 1 | Housing types on a neighborhood walk; the Responsible Landlord Framework in five minutes |
+| 2 | Reading your credit report; a housing counselor on readiness |
+| 3 | A property walk-through; county GIS and zoning lookup demonstration |
+| 4 | The safety walk-through on site; a contractor on scopes, bids, and change orders |
+| 5 | Financing options with a lender; completing the pro forma (screen recording) |
+| 6 | The reserve planner (screen recording); an insurance agent on owner-occupied small buildings |
+| 7 | NC landlord duties with an attorney; fair housing scenarios |
+| 8 | Consistent screening; a housing authority staff member on vouchers |
+| 9 | Reviewing a lease clause by clause; a move-in inspection |
+| 10 | Seasonal maintenance; a difficult conversation, role-played |
+| 11 | The nonpayment response ladder; a mediator on what mediation is like |
+| 12 | A continuity binder; a land trust director on preserving affordability |
+
 ## Adding or replacing videos
 
-Good candidates are recordings from your city or county (planning board meetings on housing, human relations department trainings), the NC Judicial Branch YouTube channel, UNC School of Government webinars, NC Housing Coalition sessions, and local Housing Hangout or housing coalition events. To add one, edit this page and the relevant module on GitHub (see `SETUP.md`, Step 10).
+Good candidates are recordings from your city or county (planning board meetings on housing, human relations department trainings), the NC Judicial Branch YouTube channel, UNC School of Government webinars, NC Housing Coalition sessions, and local Housing Hangout or housing coalition events. To add one, edit this page and the relevant module on GitHub (see `SETUP.md`).

@@ -1,10 +1,10 @@
 ---
-title: "W8: Nonpayment Response Plan"
+title: "Nonpayment Response Plan"
 parent: Worksheets
-nav_order: 10
+nav_order: 16
 ---
 
-# Worksheet 8A: Nonpayment response plan
+# Nonpayment response plan
 
 Write the plan before you need it. A plan made in advance is applied evenly and calmly.
 

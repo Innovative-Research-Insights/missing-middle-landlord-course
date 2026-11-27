@@ -1,10 +1,10 @@
 ---
-title: "W6: Tenant Selection Criteria"
+title: "Tenant Selection Criteria"
 parent: Worksheets
-nav_order: 8
+nav_order: 14
 ---
 
-# Worksheet 6: Tenant selection criteria builder
+# Tenant selection criteria builder
 
 Work through each decision, then copy your choices into the one-page statement at the end. Hand that page to everyone who asks about the unit. Have an attorney review it before first use.
 

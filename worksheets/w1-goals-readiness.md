@@ -1,10 +1,10 @@
 ---
-title: "W1: Goals and Readiness"
+title: "Goals and Readiness"
 parent: Worksheets
 nav_order: 1
 ---
 
-# Worksheet 1: Goals and readiness self-assessment
+# Goals and readiness self-assessment
 
 Name: ____________________________  Date: ______________
 

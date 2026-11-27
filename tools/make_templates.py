@@ -115,28 +115,30 @@ def start_here(wb, name, purpose, steps, cautions):
 def pro_forma():
     wb = Workbook()
     start_here(wb, "Owner-Occupant Pro Forma (2 to 4 Units)",
-        "Estimate what a two-to-four unit property will cost you to own while you live in one unit, and how it performs as an investment. Used in Week 3 and refined in Week 4.",
-        ["Go to the Inputs sheet. Replace every yellow cell with figures for your property: price, loan terms from a lender, market rent for each unit, and operating assumptions.",
+        "Estimate what a two-to-four unit property will cost you to own while you live in one unit, and how it performs as an investment. Used in Week 5 and refined in Week 6. The example is Case A (Tasha's duplex) from the course case studies.",
+        ["Go to the Inputs sheet. Replace every yellow cell with figures for your property: price, loan terms from a lender, market rent for each unit, any actual rent on an existing lease, and operating assumptions.",
          "Mark the unit you will live in with Y in the 'Owner lives here' column. Leave unused unit rows at 0.",
-         "Read the Pro Forma sheet. The left column shows your first year living in the building. The right column shows the building as if every unit were rented, which is how investors and appraisers compare properties.",
-         "Check 'Net monthly housing cost' against what you pay now, then read the lender tests and stress tests.",
+         "Read the Pro Forma sheet. It reports three separate measures: (1) household affordability, (2) actual rental cash flow with you living in one unit, and (3) stabilized investment performance with every unit rented at market rent.",
+         "Complete the Cash to Close sheet from your Loan Estimate.",
          "The 5-Year Projection sheet shows how rents, costs, loan balance, and equity may change. Adjust the growth rates on the Inputs sheet."],
-        ["Loan limits, mortgage insurance rates, and qualifying rules change. Confirm every loan figure with a loan officer.",
-         "The FHA self-sufficiency test shown here is a simplified version for learning. Your lender's calculation controls.",
+        ["Terminology: net operating income (NOI) is income after vacancy and operating expenses, BEFORE capital reserve deposits and BEFORE debt service. Cap rate and DSCR use that figure. Reserves are subtracted afterward. Some lenders subtract a replacement reserve before NOI; ask which definition they use.",
+         "Loan limits, mortgage insurance rates, and qualifying rules change. Confirm every loan figure with a loan officer.",
+         "The lender ratios and the FHA self-sufficiency test shown here are simplified for learning. Your lender's calculation controls.",
          "Mortgage insurance is modeled as a level annual percentage of the base loan. Actual FHA and private mortgage insurance decline or drop off under rules this tool does not model.",
          "The tool does not calculate income taxes or depreciation."])
 
     ws = wb.create_sheet("Inputs")
-    base(ws, [44, 18, 16, 70], landscape=False)
+    base(ws, [46, 18, 16, 18, 62, 4], landscape=False)
     title(ws, "Inputs", "Type over the yellow cells. Percentages are entered as percentages (for example 3.5%).")
-    section(ws, 3, "PURCHASE")
+    section(ws, 3, "PURCHASE", 5)
     rows = [
-        (4, "Purchase price", 285000, USD, "Illustrative example."),
+        (4, "Purchase price", 245000, USD, "Case A example."),
         (5, "Number of units (2, 3, or 4)", 2, "0", "Used for the FHA self-sufficiency test."),
-        (6, "Closing costs (% of price)", 0.03, PCT, "Lender, attorney, title, prepaid taxes and insurance. Use your Loan Estimate."),
-        (7, "Initial repairs and move-in costs", 8000, USD, "From your inspection and the rehab budget estimator."),
+        (6, "Closing costs and prepaid items (% of price)", 0.03, PCT, "Quick estimate. Itemize on the Cash to Close sheet from your Loan Estimate."),
+        (7, "Initial repairs and move-in costs", 3500, USD, "From your inspection and the rehab budget estimator."),
+        (8, "Seller credits and down payment assistance", 3000, USD, "Subtracted from cash needed."),
     ]
-    section(ws, 9, "FINANCING")
+    section(ws, 9, "FINANCING", 5)
     rows += [
         (10, "Loan program (label only)", "FHA 203(b)", None, "For your reference. Does not change the math."),
         (11, "Down payment (% of price)", 0.035, PCT, "FHA minimum 3.5%; conventional owner-occupied 2 to 4 unit minimum 5% (2026). Confirm with lender."),
@@ -146,54 +148,62 @@ def pro_forma():
         (15, "Annual mortgage insurance (% of base loan)", 0.0055, PCT2, "Varies by program, down payment, and credit. Ask your lender. Enter 0% if none."),
     ]
     for r, l, v, fmt, n in rows:
-        label(ws, f"A{r}", l); inp(ws, f"B{r}", v, fmt); label(ws, f"D{r}", n, note=True)
+        label(ws, f"A{r}", l); inp(ws, f"B{r}", v, fmt); label(ws, f"E{r}", n, note=True)
 
-    section(ws, 17, "RENTS: monthly market rent for every unit, including yours")
-    for i, h in enumerate(["Unit", "Market rent / month", "Owner lives here? (Y/N)", "Note"]):
+    section(ws, 17, "RENTS: enter every unit, including yours", 5)
+    for i, h in enumerate(["Unit", "Market rent / month", "Owner lives here? (Y/N)", "Actual rent now (if a lease sets a different rent)", "Note"]):
         c = ws.cell(row=18, column=i + 1, value=h); c.font = HDR; c.fill = HFILL; c.border = BOX
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+    ws.row_dimensions[18].height = 44
     dv = DataValidation(type="list", formula1='"Y,N"', allow_blank=False)
     ws.add_data_validation(dv)
-    units = [("Unit A", 1450, "Y"), ("Unit B", 1450, "N"), ("Unit C", 0, "N"), ("Unit D", 0, "N")]
-    for i, (u, rent, occ) in enumerate(units):
+    units = [("Unit A", 1250, "Y", None), ("Unit B", 1250, "N", 1050), ("Unit C", 0, "N", None), ("Unit D", 0, "N", None)]
+    for i, (u, rent, occ, act) in enumerate(units):
         r = 19 + i
-        label(ws, f"A{r}", u); inp(ws, f"B{r}", rent, USD); inp(ws, f"C{r}", occ); dv.add(f"C{r}")
+        label(ws, f"A{r}", u); inp(ws, f"B{r}", rent, USD); inp(ws, f"C{r}", occ); dv.add(f"C{r}"); inp(ws, f"D{r}", act, USD)
         ws[f"C{r}"].alignment = Alignment(horizontal="center")
-    label(ws, "D19", "Enter the rent your own unit would bring if rented. Mark exactly one unit Y.", note=True)
-    label(ws, "D21", "Leave at 0 if the building has fewer units.", note=True)
+        # helper: rent counted this year for the owner-occupied view
+        c = ws[f"F{r}"]; c.value = f'=IF(C{r}="Y",0,IF(D{r}="",B{r},D{r}))'; c.font = Font(name=F, size=8, color="FFFFFF"); c.number_format = "0"
+    label(ws, "E19", "Enter the rent your own unit would bring if rented. Mark exactly one unit Y.", note=True)
+    label(ws, "E20", "Case A: an inherited lease at $1,050 while market rent is $1,250.", note=True)
+    label(ws, "E21", "Leave at 0 if the building has fewer units.", note=True)
     label(ws, "A23", "Other monthly income (laundry, parking, storage)"); inp(ws, "B23", 0, USD)
 
-    section(ws, 25, "OPERATING ASSUMPTIONS")
+    section(ws, 25, "OPERATING ASSUMPTIONS", 5)
     ops = [
         (26, "Vacancy and collection loss (% of rent)", 0.06, PCT, "Commonly 5% to 8% in a stable market. One empty month is 8.3% for that unit."),
-        (27, "Property tax (annual)", 2900, USD, "County tax bill. Expect a change at the next reappraisal."),
-        (28, "Insurance (annual)", 1900, USD, "From an agent's quote for an owner-occupied 2 to 4 unit policy."),
-        (29, "Repairs and routine maintenance (% of all-unit rent)", 0.06, PCT, "Often 5% to 10%; more for older buildings."),
-        (30, "Capital reserve deposit (monthly)", 625, USD, "From the CapEx Reserve Planner template."),
-        (31, "Owner-paid utilities (monthly)", 90, USD, "Water, sewer, trash, common-area electric that you pay."),
-        (32, "Lawn, snow, and pest service (monthly)", 60, USD, ""),
+        (27, "Property tax (annual)", 2650, USD, "County tax bill. Expect a change at the next reappraisal."),
+        (28, "Insurance (annual)", 1750, USD, "From an agent's quote for your occupancy and unit count."),
+        (29, "Repairs and routine maintenance (% of all-unit market rent)", 0.06, PCT, "Often 5% to 10%; more for older buildings."),
+        (30, "Capital reserve deposit (monthly)", 350, USD, "From the CapEx Reserve Planner. NOT an operating expense: subtracted after NOI."),
+        (31, "Owner-paid utilities (monthly)", 70, USD, "Water, sewer, trash, common-area electric that you pay."),
+        (32, "Lawn, snow, and pest service (monthly)", 45, USD, ""),
         (33, "Management fee (% of collected rent)", 0.0, PCT, "0% if self-managed. Licensed managers commonly charge about 8% to 12%."),
         (34, "Other annual costs (software, legal, accounting, licenses)", 300, USD, ""),
     ]
     for r, l, v, fmt, n in ops:
-        label(ws, f"A{r}", l); inp(ws, f"B{r}", v, fmt); label(ws, f"D{r}", n, note=True)
+        label(ws, f"A{r}", l); inp(ws, f"B{r}", v, fmt); label(ws, f"E{r}", n, note=True)
 
-    section(ws, 36, "LENDER TESTS AND COMPARISON")
-    label(ws, "A37", "Share of rent lenders count (%)"); inp(ws, "B37", 0.75, PCT)
-    label(ws, "D37", "75% is the common convention for qualifying income and for the FHA self-sufficiency test.", note=True)
-    label(ws, "A38", "What you pay for housing now (monthly)"); inp(ws, "B38", 1650, USD)
-    label(ws, "D38", "Your current rent or mortgage plus utilities you would no longer pay.", note=True)
+    section(ws, 36, "YOUR HOUSEHOLD AND THE LENDER", 5)
+    hh = [(37, "Gross monthly household income (before rent)", 5333, USD, "Before taxes."),
+          (38, "Other monthly debt payments", 520, USD, "Car, student loans, card minimums."),
+          (39, "Share of rent lenders count (%)", 0.75, PCT, "75% is the common convention for qualifying income and the FHA self-sufficiency test."),
+          (40, "What you pay for housing now (monthly)", 1275, USD, "Current rent or mortgage plus utilities you would no longer pay."),
+          (41, "Your total savings today", 27000, USD, "Used to show what is left after closing.")]
+    for r, l, v, fmt, n in hh:
+        label(ws, f"A{r}", l); inp(ws, f"B{r}", v, fmt); label(ws, f"E{r}", n, note=True)
 
-    section(ws, 40, "FIVE-YEAR PROJECTION ASSUMPTIONS")
-    for r, l, v in [(41, "Annual rent growth", 0.03), (42, "Annual expense growth", 0.03), (43, "Annual property appreciation", 0.03)]:
+    section(ws, 43, "FIVE-YEAR PROJECTION ASSUMPTIONS", 5)
+    for r, l, v in [(44, "Annual rent growth", 0.03), (45, "Annual expense growth", 0.03), (46, "Annual property appreciation", 0.03)]:
         label(ws, f"A{r}", l); inp(ws, f"B{r}", v, PCT)
-    label(ws, "D41", "Assumptions, not forecasts. Test lower figures, including 0%.", note=True)
-    for r in range(4, 44):
-        ws.row_dimensions[r].height = 26 if ws[f"D{r}"].value else 15
+    label(ws, "E44", "Assumptions, not forecasts. Test lower figures, including 0%.", note=True)
+    for r in range(4, 47):
+        if r != 18: ws.row_dimensions[r].height = 26 if ws[f"E{r}"].value and len(str(ws[f"E{r}"].value)) > 55 else 15
 
     # ---- Pro Forma sheet
     pf = wb.create_sheet("Pro Forma")
-    base(pf, [50, 20, 20, 62], landscape=True)
-    title(pf, "Pro Forma: Year 1", "All figures flow from the Inputs sheet.")
+    base(pf, [56, 22, 22, 62], landscape=True)
+    title(pf, "Pro Forma: Year 1", "All figures flow from the Inputs sheet. NOI is stated before capital reserves and before debt service.")
     I = "Inputs!"
     section(pf, 3, "LOAN AND CASH NEEDED")
     L = [
@@ -206,110 +216,163 @@ def pro_forma():
         (10, "Monthly property tax", f"={I}B27/12", USD2, ""),
         (11, "Monthly insurance", f"={I}B28/12", USD2, ""),
         (12, "Total monthly mortgage payment (PITI + MI)", "=SUM(B8:B11)", USD2, "What the lender collects each month."),
-        (13, "Closing costs", f"={I}B4*{I}B6", USD, ""),
-        (14, "Total cash needed at closing", f"=B4+B13+{I}B7", USD, "Down payment + closing costs + initial repairs. Reserves are extra."),
+        (13, "Closing costs and prepaid items (estimate)", f"={I}B4*{I}B6", USD, "See the Cash to Close sheet for an itemized figure."),
+        (14, "Total cash needed to close and move in", f"=B4+B13+{I}B7-{I}B8", USD, "Down payment + closing costs + initial repairs - credits."),
+        (15, "Savings left after closing", f"={I}B41-B14", USD, ""),
+        (16, "Months of the full payment left in savings", "=IF(B12>0,B15/B12,0)", "0.0", "Course recommendation: at least 3, plus an opening capital reserve."),
     ]
     for r, l, f, fmt, n in L:
-        label(pf, f"A{r}", l, bold=r in (12, 14)); calc(pf, f"B{r}", f, fmt, bold=r in (12, 14), result=r in (12, 14)); label(pf, f"D{r}", n, note=True)
+        b = r in (12, 14, 16)
+        label(pf, f"A{r}", l, bold=b); calc(pf, f"B{r}", f, fmt, bold=b, result=b); label(pf, f"D{r}", n, note=True)
 
-    header(pf, 16, ["ANNUAL OPERATING STATEMENT", "You live in one unit", "All units rented (investment view)", "Notes"])
+    header(pf, 18, ["ANNUAL OPERATING STATEMENT", "You live in one unit (actual rents)", "All units rented at market (stabilized)", "Notes"])
     allrent = f"SUM({I}B19:{I}B22)"
-    rented = f"SUMIF({I}C19:{I}C22,\"N\",{I}B19:{I}B22)"
+    rented = f"SUM({I}F19:{I}F22)"
     S = [
-        (17, "Gross potential rent", f"=({rented}+{I}B23)*12", f"=({allrent}+{I}B23)*12", "Left: rented units only. Right: every unit at market rent."),
-        (18, "Less: vacancy and collection loss", f"=-B17*{I}B26", f"=-C17*{I}B26", ""),
-        (19, "Effective gross income", "=B17+B18", "=C17+C18", ""),
-        (20, "Property tax", f"={I}B27", f"={I}B27", ""),
-        (21, "Insurance", f"={I}B28", f"={I}B28", ""),
-        (22, "Repairs and routine maintenance", f"={allrent}*12*{I}B29", f"={allrent}*12*{I}B29", "Based on all units, since you maintain the whole building."),
-        (23, "Capital reserve deposits", f"={I}B30*12", f"={I}B30*12", ""),
-        (24, "Owner-paid utilities", f"={I}B31*12", f"={I}B31*12", ""),
-        (25, "Lawn, snow, and pest service", f"={I}B32*12", f"={I}B32*12", ""),
-        (26, "Management fee", f"=B19*{I}B33", f"=C19*{I}B33", ""),
-        (27, "Other annual costs", f"={I}B34", f"={I}B34", ""),
-        (28, "Total operating expenses", "=SUM(B20:B27)", "=SUM(C20:C27)", "Mortgage payments are not operating expenses."),
-        (29, "Net operating income (NOI)", "=B19-B28", "=C19-C28", "Income after operating costs, before the mortgage."),
-        (30, "Less: debt service (principal, interest, mortgage insurance)", "=-(B8+B9)*12", "=-(B8+B9)*12", ""),
-        (31, "Cash flow before taxes", "=B29+B30", "=C29+C30", "Left column is negative for most owner-occupants: it is your cost of housing."),
+        (19, "Gross potential rent", f"=({rented}+{I}B23)*12", f"=({allrent}+{I}B23)*12", "Left: rented units at their actual rent. Right: every unit at market rent."),
+        (20, "Less: vacancy and collection loss", f"=-B19*{I}B26", f"=-C19*{I}B26", ""),
+        (21, "Effective gross income", "=B19+B20", "=C19+C20", ""),
+        (22, "Property tax", f"={I}B27", f"={I}B27", ""),
+        (23, "Insurance", f"={I}B28", f"={I}B28", ""),
+        (24, "Repairs and routine maintenance", f"={allrent}*12*{I}B29", f"={allrent}*12*{I}B29", "Based on all units, since you maintain the whole building."),
+        (25, "Owner-paid utilities", f"={I}B31*12", f"={I}B31*12", ""),
+        (26, "Lawn, snow, and pest service", f"={I}B32*12", f"={I}B32*12", ""),
+        (27, "Management fee", f"=B21*{I}B33", f"=C21*{I}B33", ""),
+        (28, "Other annual costs", f"={I}B34", f"={I}B34", ""),
+        (29, "Total operating expenses", "=SUM(B22:B28)", "=SUM(C22:C28)", "Excludes capital reserves and mortgage payments."),
+        (30, "Net operating income (NOI), before reserves", "=B21-B29", "=C21-C29", "Conventional NOI. Used for cap rate and DSCR."),
+        (31, "Less: capital reserve deposits", f"=-{I}B30*12", f"=-{I}B30*12", "Savings for roof, HVAC, and other replacements."),
+        (32, "Less: debt service (principal, interest, mortgage insurance)", "=-(B8+B9)*12", "=-(B8+B9)*12", ""),
+        (33, "Cash flow after reserves and debt service", "=B30+B31+B32", "=C30+C31+C32", "Left column is usually negative for an owner-occupant: it is your cost of housing."),
     ]
     for r, l, fb, fc, n in S:
-        b = r in (19, 28, 29, 31)
-        label(pf, f"A{r}", l, bold=b); calc(pf, f"B{r}", fb, USD, bold=b); calc(pf, f"C{r}", fc, USD, bold=b, result=r == 29)
+        b = r in (21, 29, 30, 33)
+        label(pf, f"A{r}", l, bold=b); calc(pf, f"B{r}", fb, USD, bold=b); calc(pf, f"C{r}", fc, USD, bold=b, result=r == 30)
         label(pf, f"D{r}", n, note=True)
 
-    section(pf, 33, "YOUR HOUSEHOLD")
+    section(pf, 35, "MEASURE 1. HOUSEHOLD AFFORDABILITY: what does my household pay to live here?")
     H = [
-        (34, "Net monthly housing cost to you", "=-B31/12", USD, "Mortgage payment plus operating costs and reserves, minus rent collected.", True),
-        (35, "What you pay for housing now", f"={I}B38", USD, "", False),
-        (36, "Monthly difference (positive = you save)", "=B35-B34", USD, "", True),
-        (37, "Housing cost if every rental unit were empty", "=(B28-B26+(B8+B9)*12)/12", USD, "Could your household carry this for three months?", False),
+        (36, "Net monthly housing cost to you", "=-B33/12", USD, "Mortgage payment + operating costs + reserve deposit - rent collected.", True),
+        (37, "What you pay for housing now", f"={I}B40", USD, "", False),
+        (38, "Monthly difference (positive = you save)", "=B37-B36", USD, "", True),
+        (39, "Net housing cost as a share of your gross income", f"=IF({I}B37>0,B36/{I}B37,0)", PCT, "", False),
+        (40, "Housing cost in a month with no rent at all", "=(B29-B27-B31-B32)/12", USD, "Could your household carry this for three months?", False),
     ]
     for r, l, f, fmt, n, res in H:
         label(pf, f"A{r}", l, bold=res); calc(pf, f"B{r}", f, fmt, bold=res, result=res); label(pf, f"D{r}", n, note=True)
 
-    section(pf, 39, "INVESTMENT MEASURES (all units rented)")
+    section(pf, 42, "MEASURE 2. ACTUAL RENTAL CASH FLOW: what does the building earn this year, with me in one unit?")
+    A2 = [(43, "NOI at actual rents, before reserves", "=B30", USD, ""), (44, "Cash flow after reserves and debt service", "=B33", USD, "The shortfall is what you pay as housing cost.")]
+    for r, l, f, fmt, n in A2:
+        label(pf, f"A{r}", l); calc(pf, f"B{r}", f, fmt, result=True); label(pf, f"D{r}", n, note=True)
+
+    section(pf, 46, "MEASURE 3. STABILIZED INVESTMENT PERFORMANCE: every unit rented at market")
     M = [
-        (40, "Capitalization rate", f"=IF({I}B4>0,C29/{I}B4,0)", PCT2, "NOI divided by price."),
-        (41, "Debt service coverage ratio (DSCR)", "=IF(C30<>0,C29/-C30,0)", '0.00"x"', "Below 1.00x, the building does not cover its own loan."),
-        (42, "Cash-on-cash return", "=IF(B14>0,C31/B14,0)", PCT2, "Annual cash flow divided by cash invested."),
-        (43, "Gross rent multiplier", f"=IF({allrent}>0,{I}B4/({allrent}*12),0)", '0.0"x"', "Price divided by annual gross rent. Screening tool only."),
-        (44, "Break-even occupancy", "=IF(C17>0,(C28-C30)/C17,0)", PCT, "Share of potential rent needed to cover expenses and debt."),
-        (45, "Operating expense ratio", "=IF(C19>0,C28/C19,0)", PCT, "Operating expenses divided by effective gross income."),
+        (47, "Net operating income (NOI), before reserves", "=C30", USD, ""),
+        (48, "Capitalization rate", f"=IF({I}B4>0,C30/{I}B4,0)", PCT2, "NOI divided by price."),
+        (49, "Debt service coverage ratio (DSCR)", "=IF(C32<>0,C30/-C32,0)", '0.00"x"', "NOI divided by annual debt service. Below 1.00x, the building does not cover its loan."),
+        (50, "Cash flow after reserves and debt service", "=C33", USD, ""),
+        (51, "Cash-on-cash return", "=IF(B14>0,C33/B14,0)", PCT2, "Cash flow after reserves and debt, divided by cash invested."),
+        (52, "Gross rent multiplier", f"=IF({allrent}>0,{I}B4/({allrent}*12),0)", '0.0"x"', "Price divided by annual gross rent. Screening tool only."),
+        (53, "Break-even occupancy", "=IF(C19>0,(C29-C31-C32)/C19,0)", PCT, "Share of potential rent needed to cover expenses, reserves, and debt."),
+        (54, "Operating expense ratio", "=IF(C21>0,C29/C21,0)", PCT, "Operating expenses divided by effective gross income."),
     ]
     for r, l, f, fmt, n in M:
         label(pf, f"A{r}", l); calc(pf, f"B{r}", f, fmt, result=True); label(pf, f"D{r}", n, note=True)
 
-    section(pf, 47, "LENDER TESTS (simplified)")
+    section(pf, 56, "THE LENDER'S VIEW (simplified): qualifying is not the same as affording")
     T = [
-        (48, "Rental income a lender may count toward your income (monthly)", f"={rented}*{I}B37", USD, "Ask each lender how they treat it."),
-        (49, "FHA self-sufficiency: counted rent from ALL units (monthly)", f"={allrent}*{I}B37", USD, "Applies to 3 and 4 unit FHA purchases only."),
-        (50, "FHA self-sufficiency: payment to cover (PITI + MI, monthly)", "=B12", USD, ""),
-        (51, "FHA self-sufficiency result", f"=IF({I}B5<3,\"Not required (2 units)\",IF(B49>=B50,\"PASS\",\"FAIL\"))", None, "Conventional loans have no comparable test."),
+        (57, "Rental income a lender may count (monthly)", f"={rented}*{I}B39", USD, "Ask each lender how they treat it."),
+        (58, "Qualifying income", f"={I}B37+B57", USD, ""),
+        (59, "Housing ratio (payment / qualifying income)", "=IF(B58>0,B12/B58,0)", PCT, "Limits vary by program and credit profile."),
+        (60, "Total debt-to-income ratio", f"=IF(B58>0,(B12+{I}B38)/B58,0)", PCT, "The lender's formula leaves out your repairs and reserves."),
+        (61, "FHA self-sufficiency: counted rent from ALL units (monthly)", f"={allrent}*{I}B39", USD, "Applies to 3 and 4 unit FHA purchases only."),
+        (62, "FHA self-sufficiency: payment to cover (PITI + MI)", "=B12", USD, ""),
+        (63, "FHA self-sufficiency result", f"=IF({I}B5<3,\"Not required (2 units)\",IF(B61>=B62,\"PASS\",\"FAIL\"))", None, "Conventional loans have no comparable test."),
     ]
     for r, l, f, fmt, n in T:
-        label(pf, f"A{r}", l); calc(pf, f"B{r}", f, fmt, result=r == 51); label(pf, f"D{r}", n, note=True)
-    pf["B51"].alignment = Alignment(horizontal="right")
+        label(pf, f"A{r}", l); calc(pf, f"B{r}", f, fmt, result=r == 63); label(pf, f"D{r}", n, note=True)
+    pf["B63"].alignment = Alignment(horizontal="right")
 
-    section(pf, 53, "STRESS TESTS: net monthly housing cost to you")
+    section(pf, 65, "STRESS TESTS: net monthly housing cost to you")
     P = [
-        (54, "Base case", "=B34", ""),
-        (55, "Interest rate 1 point higher", f"=B34+(-PMT(({I}B12+0.01)/12,{I}B13*12,B7)-B8)", "Payment recalculated at the higher rate."),
-        (56, "Interest rate 1 point lower", f"=B34+(-PMT(({I}B12-0.01)/12,{I}B13*12,B7)-B8)", ""),
-        (57, "Largest rental unit vacant 3 extra months (averaged over the year)", f"=B34+MAX(IF({I}C19=\"N\",{I}B19,0),IF({I}C20=\"N\",{I}B20,0),IF({I}C21=\"N\",{I}B21,0),IF({I}C22=\"N\",{I}B22,0))*3/12", ""),
-        (58, "Property tax and insurance each rise 20%", f"=B34+({I}B27+{I}B28)*0.2/12", ""),
+        (66, "Base case", "=B36", ""),
+        (67, "Interest rate 1 point higher", f"=B36+(-PMT(({I}B12+0.01)/12,{I}B13*12,B7)-B8)", "Payment recalculated at the higher rate."),
+        (68, "Interest rate 1 point lower", f"=B36+(-PMT(({I}B12-0.01)/12,{I}B13*12,B7)-B8)", ""),
+        (69, "Largest rental unit vacant 3 extra months (averaged over the year)", f"=B36+MAX({I}F19:{I}F22)*3/12", ""),
+        (70, "Property tax and insurance each rise 20%", f"=B36+({I}B27+{I}B28)*0.2/12", ""),
     ]
     for r, l, f, n in P:
         label(pf, f"A{r}", l); calc(pf, f"B{r}", f, USD); label(pf, f"D{r}", n, note=True)
-    for r in range(4, 59):
+    for r in range(4, 71):
         if pf[f"D{r}"].value and len(str(pf[f"D{r}"].value)) > 60: pf.row_dimensions[r].height = 26
-        if pf[f"A{r}"].value and len(str(pf[f"A{r}"].value)) > 52: pf.row_dimensions[r].height = 26
     pf.freeze_panes = "B4"
+
+    # ---- Cash to close
+    cc = wb.create_sheet("Cash to Close")
+    base(cc, [58, 18, 60], landscape=False)
+    title(cc, "Cash to Close (itemized)", "Enter figures from your Loan Estimate. The example is Case A.")
+    section(cc, 3, "WHAT YOU BRING TO CLOSING", 3)
+    items = [(4, "Down payment", "='Pro Forma'!B4", None, "From the Pro Forma sheet."),
+             (5, "Lender fees: origination, underwriting, points", 1450, "in", "Loan Estimate, section A."),
+             (6, "Appraisal and credit report", 700, "in", "Loan Estimate, section B."),
+             (7, "Attorney fee, title search, title insurance, recording", 1650, "in", "Loan Estimate, sections B, C, and E."),
+             (8, "Prepaid interest to month end", 650, "in", "Loan Estimate, section F."),
+             (9, "First-year hazard insurance premium", 1750, "in", "Loan Estimate, section F."),
+             (10, "Escrow deposits for taxes and insurance", 1150, "in", "Loan Estimate, section G."),
+             (11, "Closing costs and prepaid items", "=SUM(B5:B10)", None, "Compare with the estimate on the Pro Forma sheet."),
+             (12, "Less: due diligence fee and earnest money already paid", 2000, "in", "Credited to you at closing."),
+             (13, "Less: seller credits", 3000, "in", ""),
+             (14, "Less: down payment assistance", 0, "in", ""),
+             (15, "Less: tenant deposits and prorated rent credited to you", 900, "in", "Deposits are the tenants' money. Move them to the trust account at once."),
+             (16, "Cash due at closing", "=B4+B11-B12-B13-B14-B15", None, "")]
+    for r, l, v, kind, n in items:
+        label(cc, f"A{r}", l, bold=r in (11, 16))
+        if kind == "in": inp(cc, f"B{r}", v, USD)
+        else: calc(cc, f"B{r}", v, USD, bold=r in (11, 16), result=r == 16)
+        label(cc, f"C{r}", n, note=True)
+    section(cc, 18, "TOTAL CASH THE PURCHASE REQUIRES", 3)
+    t2 = [(19, "Cash due at closing", "=B16", None, ""), (20, "Paid before closing: due diligence fee and earnest money", "=B12", None, ""),
+          (21, "Inspections and survey paid before closing", 0, "in", "Case A includes these in the repairs and move-in line."),
+          (22, "Repairs and move-in costs in the first month", "=Inputs!B7", None, "From the Inputs sheet."),
+          (23, "Tenant deposits to place in the trust account", "=B15", None, ""),
+          (24, "Total cash required", "=SUM(B19:B23)", None, ""),
+          (25, "Savings today", "=Inputs!B41", None, ""), (26, "Savings after closing", "=B25-B24", None, ""),
+          (27, "Months of the full payment in savings", "=IF('Pro Forma'!B12>0,B26/'Pro Forma'!B12,0)", "x", "Course recommendation: at least 3."),
+          (28, "Months you could carry an empty building", "=IF('Pro Forma'!B40>0,B26/'Pro Forma'!B40,0)", "x", "")]
+    for r, l, v, kind, n in t2:
+        res = r in (24, 26, 27, 28)
+        label(cc, f"A{r}", l, bold=res)
+        if kind == "in": inp(cc, f"B{r}", v, USD)
+        else: calc(cc, f"B{r}", v, "0.0" if kind == "x" else USD, bold=res, result=res)
+        label(cc, f"C{r}", n, note=True)
 
     # ---- 5-year projection
     pj = wb.create_sheet("5-Year Projection")
-    base(pj, [46, 16, 16, 16, 16, 16])
+    base(pj, [48, 16, 16, 16, 16, 16])
     title(pj, "Five-Year Projection (you live in one unit)", "Uses the growth assumptions on the Inputs sheet. A projection is not a forecast.")
     header(pj, 3, ["", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5"])
     cols = "BCDEF"
-    rows = ["Year number", "Effective gross income (rented units)", "Operating expenses", "Net operating income", "Debt service",
-            "Cash flow before taxes", "Net monthly housing cost to you", "Estimated property value (end of year)",
+    rows = ["Year number", "Effective gross income (rented units)", "Operating expenses", "Net operating income, before reserves", "Capital reserve deposits",
+            "Debt service", "Cash flow after reserves and debt service", "Net monthly housing cost to you", "Estimated property value (end of year)",
             "Loan balance (end of year)", "Estimated equity (end of year)"]
     for i, l in enumerate(rows):
-        label(pj, f"A{4+i}", l, bold=i in (3, 6, 9))
+        label(pj, f"A{4+i}", l, bold=i in (3, 7, 10))
     for k, c in enumerate(cols):
         calc(pj, f"{c}4", k + 1, "0")
-        g_r = f"(1+Inputs!$B$41)^({c}$4-1)"; g_e = f"(1+Inputs!$B$42)^({c}$4-1)"
-        calc(pj, f"{c}5", f"='Pro Forma'!$B$19*{g_r}", USD)
-        calc(pj, f"{c}6", f"='Pro Forma'!$B$28*{g_e}", USD)
+        g_r = f"(1+Inputs!$B$44)^({c}$4-1)"; g_e = f"(1+Inputs!$B$45)^({c}$4-1)"
+        calc(pj, f"{c}5", f"='Pro Forma'!$B$21*{g_r}", USD)
+        calc(pj, f"{c}6", f"='Pro Forma'!$B$29*{g_e}", USD)
         calc(pj, f"{c}7", f"={c}5-{c}6", USD, bold=True)
-        calc(pj, f"{c}8", "=-'Pro Forma'!$B$30", USD)
-        calc(pj, f"{c}9", f"={c}7-{c}8", USD)
-        calc(pj, f"{c}10", f"=-{c}9/12", USD, bold=True, result=True)
-        calc(pj, f"{c}11", f"=Inputs!$B$4*(1+Inputs!$B$43)^{c}$4", USD)
-        calc(pj, f"{c}12", f"=-FV(Inputs!$B$12/12,{c}$4*12,-'Pro Forma'!$B$8,'Pro Forma'!$B$7)", USD)
-        calc(pj, f"{c}13", f"={c}11-{c}12", USD, bold=True, result=True)
-    label(pj, "A15", "Property tax and insurance usually rise faster or slower than other costs, and mortgage insurance may fall or end. Treat years 3 to 5 as rough.", note=True)
-    pj.merge_cells("A15:F15"); pj.row_dimensions[15].height = 28
+        calc(pj, f"{c}8", f"=-'Pro Forma'!$B$31*{g_e}", USD)
+        calc(pj, f"{c}9", "=-'Pro Forma'!$B$32", USD)
+        calc(pj, f"{c}10", f"={c}7-{c}8-{c}9", USD)
+        calc(pj, f"{c}11", f"=-{c}10/12", USD, bold=True, result=True)
+        calc(pj, f"{c}12", f"=Inputs!$B$4*(1+Inputs!$B$46)^{c}$4", USD)
+        calc(pj, f"{c}13", f"=-FV(Inputs!$B$12/12,{c}$4*12,-'Pro Forma'!$B$8,'Pro Forma'!$B$7)", USD)
+        calc(pj, f"{c}14", f"={c}12-{c}13", USD, bold=True, result=True)
+    label(pj, "A16", "Year 1 uses actual rents on existing leases. Later years apply rent growth to that starting point; adjust if a below-market lease will reset. Property tax and insurance may rise faster or slower than other costs, and mortgage insurance may fall or end.", note=True)
+    pj.merge_cells("A16:F16"); pj.row_dimensions[16].height = 40
     wb.save(f"{OUT}/owner-occupant-pro-forma.xlsx")
 
 
@@ -317,7 +380,7 @@ def pro_forma():
 def capex():
     wb = Workbook()
     start_here(wb, "CapEx Reserve Planner",
-        "Work out how much to save each month so that major replacements (roof, heating and cooling, water heaters, and so on) are paid from reserves. Used in Week 4.",
+        "Work out how much to save each month so that major replacements (roof, heating and cooling, water heaters, and so on) are paid from reserves. Used in Week 6.",
         ["On the Planner sheet, list each major component of your building. Add or delete rows inside the table as needed.",
          "Enter today's replacement cost from a contractor quote or your inspector, the typical useful life, and the component's current age.",
          "Enter your current reserve balance and an inflation assumption at the top.",
@@ -373,7 +436,7 @@ def capex():
 def ledger():
     wb = Workbook()
     start_here(wb, "Rental Income and Expense Ledger",
-        "Keep one record of every dollar in and out of the property, track rent by tenant, and track security deposit deadlines. Used from Week 4 onward.",
+        "Keep one record of every dollar in and out of the property, track rent by tenant, and track security deposit deadlines. Used from Week 6 onward.",
         ["On the Transactions sheet, enter each transaction on its own row with a category from the drop-down list. Delete the three example rows first.",
          "For expenses that serve the whole building (roof, insurance, property tax, mortgage interest), enter the rental share, such as 50% for a duplex where you live in one of two equal units. For expenses that belong only to a rental unit, enter 100%.",
          "Enter the tax year on the Annual Summary sheet to see totals by category. Give this page to your tax preparer.",
@@ -496,7 +559,7 @@ def maintenance():
     from openpyxl.utils import get_column_letter as gl
     wb = Workbook()
     start_here(wb, "Maintenance Log and Preventive Schedule",
-        "Schedule recurring upkeep, see what is overdue, and keep a dated record of every repair request and response. Used in Week 7.",
+        "Schedule recurring upkeep, see what is overdue, and keep a dated record of every repair request and response. Used in Week 10.",
         ["On the Preventive Schedule sheet, edit the task list for your building and enter the date each task was last done. 'Next due' and 'Status' update automatically each time the file is opened.",
          "On the Work Orders sheet, log every repair request the day it arrives, including the date you acknowledged it and the date completed.",
          "Keep your contractor list current on the Contractors sheet, including license and insurance checks."],
@@ -576,7 +639,7 @@ def screening():
     from openpyxl.utils import get_column_letter as gl
     wb = Workbook()
     start_here(wb, "Applicant Screening Log",
-        "Record every application in the order received and apply the same written criteria to each one. Used in Week 6.",
+        "Record every application in the order received and apply the same written criteria to each one. Used in Week 8.",
         ["On the Criteria sheet, enter the unit's rent and the standards from your written tenant selection criteria.",
          "On the Applicants sheet, add each complete application on the next row, with the date and time it became complete. Delete the example row first.",
          "Enter Y or N for each criterion after verifying it. The log shows whether all criteria were met.",
@@ -625,7 +688,7 @@ def screening():
 def rehab():
     wb = Workbook()
     start_here(wb, "Rehab Budget Estimator",
-        "Build a line-item renovation budget, add contingency, and compare the total with what you can finance. Used in Week 2.",
+        "Build a line-item renovation budget, add contingency, and compare the total with what you can finance. Used in Week 4.",
         ["On the Budget sheet, enter each work item with a quantity and unit cost from a contractor bid or supplier quote. Add items in the blank rows.",
          "Set the contingency percentage. For older buildings, 15% to 20% is prudent.",
          "Compare 'Total project cost' with your available funds, and carry the figure into the pro forma as initial repairs."],

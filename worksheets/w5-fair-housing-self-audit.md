@@ -1,10 +1,10 @@
 ---
-title: "W5: Fair Housing Self-Audit"
+title: "Fair Housing Self-Audit"
 parent: Worksheets
-nav_order: 7
+nav_order: 12
 ---
 
-# Worksheet 5: Fair housing self-audit
+# Fair housing self-audit
 
 The protected classes under federal and North Carolina fair housing law are race, color, religion, sex, national origin, disability, and familial status. Answer honestly. Any "No" or "Not yet" is an item to fix before you advertise.
 
@@ -27,7 +27,7 @@ Read your draft listing and check each line.
 
 - [ ] Describes the unit and neighborhood amenities, not the kind of person wanted.
 - [ ] Contains no words about age, family, religion, nationality, disability, or gender.
-- [ ] Does not use "no Section 8" as a shorthand for anything other than a considered business decision (lawful in North Carolina, but exclusionary; see Week 5).
+- [ ] Does not use "no Section 8" as a shorthand for anything other than a considered business decision (lawful in North Carolina, but exclusionary; see Week 7).
 - [ ] Photographs show the property only.
 - [ ] States how to apply and where to find the criteria.
 

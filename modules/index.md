@@ -1,20 +1,43 @@
 ---
 title: Weekly Modules
-nav_order: 3
+nav_order: 6
 has_children: true
 ---
 
 # Weekly modules
 
-Work through the modules in order. Each one ends with a product for your landlord binder.
+Work through the modules in order. Each one opens with a framework lens, follows the three case study households, includes an online calculator or exercise, and ends with an applied assessment. Use the Previous and Next buttons at the bottom of each page.
+
+## Phase 1: Getting ready
 
 | Week | Module |
 |:-----|:-------|
-| 1 | [Missing middle housing and the small landlord](week-1-missing-middle.md) |
-| 2 | [Finding a property: existing, rehab, new build, and ADUs](week-2-finding-property.md) |
-| 3 | [Financing and the owner-occupant pro forma](week-3-financing-pro-forma.md) |
-| 4 | [Operating costs, reserves, taxes, and insurance](week-4-operating-numbers.md) |
-| 5 | [North Carolina landlord-tenant law and fair housing](week-5-nc-law-fair-housing.md) |
-| 6 | [Marketing, screening, and leases](week-6-screening-leases.md) |
-| 7 | [Systems: rent, repairs, emergencies, and conflict](week-7-systems-operations.md) |
-| 8 | [Nonpayment, eviction, and how to avoid it](week-8-eviction-avoidance.md) |
+| 1 | [Housing and the responsible landlord](week-01-missing-middle.md) |
+| 2 | [Household financial readiness](week-02-financial-readiness.md) |
+
+## Phase 2: Becoming a property owner
+
+| Week | Module |
+|:-----|:-------|
+| 3 | [Finding and evaluating a property](week-03-finding-property.md) |
+| 4 | [Building safety, repairs, and contractors](week-04-building-safety-rehab.md) |
+| 5 | [Financing and the pro forma](week-05-financing-pro-forma.md) |
+| 6 | [Operating costs, reserves, taxes, and insurance](week-06-operating-numbers.md) |
+
+## Phase 3: Becoming a housing provider
+
+| Week | Module |
+|:-----|:-------|
+| 7 | [NC law and fair housing](week-07-nc-law-fair-housing.md) |
+| 8 | [Rent setting, screening, and subsidies](week-08-rent-screening-subsidies.md) |
+| 9 | [Leases, move-in, and technology](week-09-leases-technology.md) |
+| 10 | [Property operations](week-10-systems-operations.md) |
+| 11 | [Housing stability and eviction](week-11-housing-stability.md) |
+
+## Phase 4: Sustaining ownership
+
+| Week | Module |
+|:-----|:-------|
+| 12 | [Long-term stewardship and capstone](week-12-stewardship-capstone.md) |
+
+After Week 12, take the [final comprehensive exam](../assessments/final-exam.md) and visit the [certificate page](../assessments/certificate.md).

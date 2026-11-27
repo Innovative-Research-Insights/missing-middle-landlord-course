@@ -1,6 +1,6 @@
 ---
 title: Forms
-nav_order: 5
+nav_order: 10
 has_children: true
 ---
 
@@ -11,16 +11,19 @@ These are teaching templates. They are written to be consistent with North Carol
 
 | Form | Used in |
 |:-----|:--------|
-| [Rental application checklist](rental-application-checklist.md) | Week 6 |
-| [Adverse action notice](adverse-action-notice.md) | Week 6 |
-| [Lease provisions checklist](lease-provisions-checklist.md) | Week 6 |
-| [Move-in and move-out inspection](move-in-move-out-inspection.md) | Week 7 |
-| [Maintenance request](maintenance-request.md) | Week 7 |
-| [Notice of entry](notice-of-entry.md) | Week 7 |
-| [Emergency contact sheet](emergency-contact-sheet.md) | Week 7 |
-| [Late rent reminder](late-rent-reminder.md) | Week 8 |
-| [Repayment agreement](repayment-agreement.md) | Week 8 |
-| [Security deposit statement](security-deposit-statement.md) | Week 8 |
+| [Tenant estoppel certificate](tenant-estoppel-certificate.md) | Week 3 |
+| [New owner letter to tenants](new-owner-letter.md) | Week 3 |
+| [Construction change order](change-order.md) | Week 4 |
+| [Rental application checklist](rental-application-checklist.md) | Week 8 |
+| [Adverse action notice](adverse-action-notice.md) | Week 8 |
+| [Lease provisions checklist](lease-provisions-checklist.md) | Week 9 |
+| [Move-in and move-out inspection](move-in-move-out-inspection.md) | Week 9 |
+| [Maintenance request](maintenance-request.md) | Week 10 |
+| [Notice of entry](notice-of-entry.md) | Week 10 |
+| [Emergency contact sheet](emergency-contact-sheet.md) | Week 9 |
+| [Late rent reminder](late-rent-reminder.md) | Week 11 |
+| [Repayment agreement](repayment-agreement.md) | Week 11 |
+| [Security deposit statement](security-deposit-statement.md) | Week 11 |
 
 ## Official forms and standard contracts
 

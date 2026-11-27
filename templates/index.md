@@ -1,31 +1,41 @@
 ---
 title: Spreadsheet Templates
-nav_order: 6
+nav_order: 11
 ---
 
 # Spreadsheet templates
 
 Each template is an Excel workbook that also opens in Google Sheets and LibreOffice Calc. Click a file name to download it. Every workbook opens on a "Start Here" sheet that explains the purpose, the color key, and the steps.
 
+New to spreadsheets? Start with the [online calculators](../tools-online/index.md). They introduce the same ideas with a few sliders, and they use the same terms.
+
 **Color key used in all templates:** yellow cells with blue text are inputs you type over; white cells are formulas; green cells are key results.
 
 | Template | Week | What it does |
 |:---------|:-----|:-------------|
-| [Owner-occupant pro forma](owner-occupant-pro-forma.xlsx) | 3 | Loan and cash needed; operating statement shown two ways (you living in one unit, and all units rented); net monthly housing cost; cap rate, DSCR, cash-on-cash; simplified FHA self-sufficiency test; stress tests; five-year projection |
-| [Rehab budget estimator](rehab-budget-estimator.xlsx) | 2 | Line-item renovation budget with contingency and comparison to available funds |
-| [CapEx reserve planner](capex-reserve-planner.xlsx) | 4 | Component-by-component replacement schedule that calculates the monthly reserve deposit and any near-term shortfall |
-| [Income and expense ledger](income-expense-ledger.xlsx) | 4 to 8 | Transaction register with rental-share allocation for owner-occupants; annual summary by category; rent roll; North Carolina security deposit cap and deadline tracker |
-| [Applicant screening log](applicant-screening-log.xlsx) | 6 | Records applications in order of completion and applies your written criteria uniformly |
-| [Maintenance log and schedule](maintenance-log-schedule.xlsx) | 7 | Preventive maintenance calendar with automatic due dates; work order log with response-time tracking; contractor list |
+| [Rehab budget estimator](rehab-budget-estimator.xlsx) | 4 | Line-item renovation budget with contingency and comparison to available funds |
+| [Owner-occupant pro forma](owner-occupant-pro-forma.xlsx) | 5 | Loan and cash needed; operating statement; **three measures** reported separately (household affordability, actual rental cash flow, stabilized investment performance); simplified lender ratios and FHA self-sufficiency test; stress tests; itemized **Cash to Close** sheet; five-year projection |
+| [CapEx reserve planner](capex-reserve-planner.xlsx) | 6 | Component-by-component replacement schedule that calculates the monthly reserve deposit and any near-term shortfall |
+| [Income and expense ledger](income-expense-ledger.xlsx) | 6 to 11 | Transaction register with rental-share allocation for owner-occupants; annual summary by category; rent roll; North Carolina security deposit cap and deadline tracker |
+| [Applicant screening log](applicant-screening-log.xlsx) | 8 | Records applications in order of completion and applies your written criteria uniformly |
+| [Maintenance log and schedule](maintenance-log-schedule.xlsx) | 10 | Preventive maintenance calendar with automatic due dates; work order log with response-time tracking; contractor list |
+
+## Terms used in every template
+
+- **Net operating income (NOI)** is effective gross income minus operating expenses, **before** capital reserve deposits and **before** debt service. Cap rate and DSCR use this figure.
+- **Capital reserve deposits** are subtracted after NOI.
+- **Cash flow after reserves and debt service** is what remains.
+
+These match the lessons, the [glossary](../resources/glossary.md), and the online calculators.
 
 ## Notes on use
 
-- **Example figures are illustrative.** They do not describe a real property, a market estimate, or a cost quote. Replace all of them.
-- **The pro forma example is deliberately tight.** It shows a duplex bought with 3.5 percent down at a 6.75 percent rate in which the owner's net housing cost exceeds what the household paid before. That result is common at current prices and rates, and it is the point of the exercise: change the price, down payment, rents, and reserve deposit to see what would make the purchase work, and decide whether equity growth justifies the cost.
+- **The pro forma example is Case A.** It opens with [Tasha's duplex](../case-studies/case-a-tasha.md): a $245,000 purchase with an FHA loan and an inherited lease below market rent. Her net housing cost is higher than her old rent, which is common at current prices and rates. Change the price, down payment, rents, and reserve deposit to see what moves the result, then replace every figure with your own.
+- **Example figures are illustrative.** They do not describe a real property, a market estimate, or a cost quote.
 - **Google Sheets:** upload the file to Google Drive, then choose File, Save as Google Sheets. Drop-down lists and formulas carry over.
-- **Printing:** each sheet is set to print landscape, one page wide.
+- **Printing:** each sheet is set to print landscape or portrait, one page wide.
 - **Privacy:** the screening log and ledger will hold personal information about applicants and tenants. Store them in a password-protected location.
 
 ## For maintainers
 
-The workbooks are generated by a Python script, `tools/make_templates.py`, in the course repository. To change a template for everyone, edit the script and rebuild, or simply edit the Excel file and upload the new version to the `templates` folder.
+The workbooks are generated by a Python script, `tools/make_templates.py`, in the course repository. Every formula was recalculated and checked for errors when the templates were built, and the pro forma results were verified against the Case A figures used in the lessons. To change a template, edit the script and rebuild, or edit the Excel file and upload the new version to the `templates` folder. If you change the Case A example, update the case study page and the calculator presets in `assets/js/course.js` to match.

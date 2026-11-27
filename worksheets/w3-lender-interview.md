@@ -1,10 +1,10 @@
 ---
-title: "W3: Lender Interview Guide"
+title: "Lender Interview Guide"
 parent: Worksheets
-nav_order: 4
+nav_order: 8
 ---
 
-# Worksheet 3: Lender interview guide
+# Lender interview guide
 
 Speak with at least two loan officers. Ask each the same questions and request a written Loan Estimate for the same property and price so you can compare line by line.
 

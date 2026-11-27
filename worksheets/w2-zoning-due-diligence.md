@@ -1,10 +1,10 @@
 ---
-title: "W2: Zoning and Due Diligence"
+title: "Zoning and Due Diligence"
 parent: Worksheets
-nav_order: 3
+nav_order: 4
 ---
 
-# Worksheet 2B: Zoning and due diligence checklist
+# Zoning and due diligence checklist
 
 Address: ______________________________________  Parcel ID: ______________
 

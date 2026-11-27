@@ -1,6 +1,7 @@
 # Site settings for GitHub Pages (Jekyll + Just the Docs theme)
-title: "Small-Scale Landlord Course"
-description: "An eight-week, self-directed course for future owner-occupant landlords of missing middle housing in North Carolina"
+title: "Small-Scale Landlord Academy"
+tagline: "Building Wealth. Providing Housing. Strengthening Communities."
+description: "A twelve-week practical training program for aspiring and emerging small-scale housing providers in North Carolina. A program of Twin City Housing Collective, developed and maintained by Innovative Research Insights."
 
 # Theme is loaded remotely by GitHub Pages. No installation is needed.
 remote_theme: just-the-docs/just-the-docs
@@ -9,14 +10,15 @@ plugins:
 
 # Leave url and baseurl unset. GitHub Pages fills them in automatically.
 
-color_scheme: light
+# Colors are defined in _sass/color_schemes/academy.scss
+color_scheme: academy
 search_enabled: true
 heading_anchors: true
 
 # Replace YOUR-USERNAME after you create the repository (see SETUP.md, Step 6).
 aux_links:
   "View on GitHub":
-    - "https://github.com/innovative-research-insights/missing-middle-landlord-course"
+    - "https://github.com/YOUR-USERNAME/missing-middle-landlord-course"
 aux_links_new_tab: true
 
 callouts:
@@ -30,7 +32,7 @@ callouts:
 back_to_top: true
 back_to_top_text: "Back to top"
 
-footer_content: "Educational material only. Nothing in this course is legal, tax, or financial advice. Laws and loan programs change; confirm current rules before acting."
+footer_content: "Small-Scale Landlord Academy is a program of <strong>Twin City Housing Collective</strong>, developed and maintained by <strong>Innovative Research Insights</strong>. Educational material only. Nothing in this course is legal, tax, or financial advice. Laws and loan programs change; confirm current rules before acting."
 
 # Files that should not be published as pages
 exclude:

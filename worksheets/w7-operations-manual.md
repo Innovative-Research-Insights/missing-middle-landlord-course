@@ -1,10 +1,10 @@
 ---
-title: "W7: Operations Manual"
+title: "Operations Manual"
 parent: Worksheets
-nav_order: 9
+nav_order: 15
 ---
 
-# Worksheet 7: Operations manual builder
+# Operations manual builder
 
 Fill in each section in your own words. The finished document is the manual for your building. Give tenants the parts that concern them (sections 1, 3, 4, and 6).
 

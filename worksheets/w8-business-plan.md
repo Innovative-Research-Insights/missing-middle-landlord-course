@@ -1,10 +1,10 @@
 ---
-title: "W8: One-Page Business Plan"
+title: "One-Page Business Plan"
 parent: Worksheets
-nav_order: 11
+nav_order: 19
 ---
 
-# Worksheet 8B: One-page business plan
+# One-page business plan
 
 This is the cover page of your landlord binder. Keep it to one page and revise it every year.
 

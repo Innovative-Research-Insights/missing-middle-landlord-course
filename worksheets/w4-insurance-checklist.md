@@ -1,10 +1,10 @@
 ---
-title: "W4: Insurance Checklist"
+title: "Insurance Checklist"
 parent: Worksheets
-nav_order: 6
+nav_order: 11
 ---
 
-# Worksheet 4B: Insurance and risk checklist
+# Insurance and risk checklist
 
 Take this to an independent insurance agent. Ask for two quotes with identical coverage so the comparison is fair.
 

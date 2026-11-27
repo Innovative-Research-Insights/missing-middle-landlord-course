@@ -1,10 +1,10 @@
 ---
-title: "W4: Operating Budget"
+title: "Operating Budget"
 parent: Worksheets
-nav_order: 5
+nav_order: 10
 ---
 
-# Worksheet 4A: Operating budget
+# Operating budget
 
 Complete this on paper first, then enter the totals in the pro forma spreadsheet. Use actual bills and quotes wherever you can and mark estimates with an "E."
 
