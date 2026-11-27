@@ -2,8 +2,6 @@
 
 An eight-week, self-directed online course for North Carolina residents who want to become owner-occupant landlords of small infill "missing middle" housing: duplexes, triplexes, fourplexes, and houses with accessory dwelling units.
 
-**To publish this course as a website, follow [SETUP.md](SETUP.md).** No command line or software installation is required.
-
 ## What is in this repository
 
 | Folder or file | Contents |
