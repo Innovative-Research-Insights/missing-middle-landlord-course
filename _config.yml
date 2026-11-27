@@ -1,0 +1,41 @@
+# Site settings for GitHub Pages (Jekyll + Just the Docs theme)
+title: "Small-Scale Landlord Course"
+description: "An eight-week, self-directed course for future owner-occupant landlords of missing middle housing in North Carolina"
+
+# Theme is loaded remotely by GitHub Pages. No installation is needed.
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+# Leave url and baseurl unset. GitHub Pages fills them in automatically.
+
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+
+# Replace YOUR-USERNAME after you create the repository (see SETUP.md, Step 6).
+aux_links:
+  "View on GitHub":
+    - "https://github.com/YOUR-USERNAME/missing-middle-landlord-course"
+aux_links_new_tab: true
+
+callouts:
+  warning:
+    title: Please note
+    color: yellow
+  note:
+    title: Note
+    color: blue
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
+footer_content: "Educational material only. Nothing in this course is legal, tax, or financial advice. Laws and loan programs change; confirm current rules before acting."
+
+# Files that should not be published as pages
+exclude:
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
