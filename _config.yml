@@ -16,7 +16,7 @@ heading_anchors: true
 # Replace YOUR-USERNAME after you create the repository (see SETUP.md, Step 6).
 aux_links:
   "View on GitHub":
-    - "https://github.com/YOUR-USERNAME/missing-middle-landlord-course"
+    - "https://github.com/innovative-research-insights/missing-middle-landlord-course"
 aux_links_new_tab: true
 
 callouts:
